@@ -1,4 +1,5 @@
 import { Footer } from "@/components/Footer";
+import { GlobalJsonLd } from "@/components/GlobalJsonLd";
 import { Navbar } from "@/components/Navbar";
 
 export default function SiteLayout({
@@ -8,6 +9,7 @@ export default function SiteLayout({
 }>) {
   return (
     <>
+      <GlobalJsonLd />
       <Navbar />
       <main>{children}</main>
       <Footer />

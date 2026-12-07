@@ -1,20 +1,16 @@
-import type { Metadata } from "next";
 import { WHATSAPP_URL } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/page-meta";
 import { PremiumVideo } from "@/components/PremiumVideo";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { PageHero } from "@/components/ui/PageHero";
 import { VIDEOS } from "@/lib/videos";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Nossa História | CLAPE — Forno de Pizza Napolitana Artesanal",
   description:
     "A história do CLAPE: engenharia e uma viagem à Itália que mudou tudo. Conheça o fundador e a origem do forno napolitano brasileiro.",
-  openGraph: {
-    title: "Nossa História | CLAPE",
-    description:
-      "Nascido de uma viagem à Itália. Batizado pelos filhos Clara e Pedro. A história por trás do forno CLAPE.",
-  },
-};
+  canonicalPath: "/historia",
+});
 
 export default function HistoriaPage() {
   return (

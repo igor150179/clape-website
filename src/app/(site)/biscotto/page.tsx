@@ -1,19 +1,17 @@
-import type { Metadata } from "next";
 import { WHATSAPP_URL } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/page-meta";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { ProductShot } from "@/components/ui/ProductShot";
 import { PageHero } from "@/components/ui/PageHero";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Pedra Biscotto Saputo | CLAPE — Forno de Pizza Napolitana",
   description:
     "Descubra por que a pedra Biscotto Saputo italiana legítima é superior à refratária comum. A alma napolitana do forno CLAPE.",
-  openGraph: {
-    title: "Pedra Biscotto Saputo | CLAPE",
-    description:
-      "A pedra italiana legítima usada nas pizzarias premiadas de Nápoles — inclusa de fábrica no forno CLAPE.",
-  },
-};
+  canonicalPath: "/biscotto",
+  ogImagePath: "/images/pedra-biscotto.png",
+  ogImageAlt: "Pedra Biscotto Saputo no forno CLAPE",
+});
 
 export default function BiscottoPage() {
   return (
