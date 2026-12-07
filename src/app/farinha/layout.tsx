@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import {
   Caveat,
   Lora,
   Playfair_Display,
   Source_Sans_3,
 } from "next/font/google";
+import { buildPageMetadata } from "@/lib/page-meta";
 import "./farinha.css";
 
 const playfair = Playfair_Display({
@@ -37,26 +37,17 @@ const caveat = Caveat({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title:
     "Pizza Começa na Farinha — eBook + Calculadora de Massa | Igor Oliveira · Clape",
   description:
     "Escolha a farinha certa no supermercado brasileiro e calcule sua massa em gramas. eBook + Calculadora online exclusiva. Napolitana, NY, romana e pão. Por Igor Oliveira — Clape.",
-  openGraph: {
-    title: "Pizza Começa na Farinha — eBook + Calculadora de Massa",
-    description:
-      "Escolha a farinha perfeita no supermercado brasileiro e calcule sua massa em gramas.",
-    url: "https://clape.com.br/farinha",
-    images: [
-      {
-        url: "/farinha/capa-livro.png",
-        width: 800,
-        height: 1000,
-        alt: "Capa do eBook Pizza Começa na Farinha",
-      },
-    ],
-  },
-};
+  canonicalPath: "/farinha",
+  ogImagePath: "/farinha/capa-livro.png",
+  ogImageAlt: "Capa do eBook Pizza Começa na Farinha",
+  ogImageWidth: 800,
+  ogImageHeight: 1000,
+});
 
 export default function FarinhaLayout({
   children,

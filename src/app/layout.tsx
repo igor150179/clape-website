@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { SITE } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/page-meta";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -19,8 +21,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: SITE.title,
-  description: SITE.description,
+  ...buildPageMetadata({
+    title: SITE.title,
+    description: SITE.description,
+    canonicalPath: "/",
+  }),
   keywords: [
     "forno de pizza napolitana",
     "forno de pizza compacto",
@@ -29,27 +34,6 @@ export const metadata: Metadata = {
     "forno CLAPE",
     "pizza napolitana artesanal",
   ],
-  metadataBase: new URL("https://clape.com.br"),
-  openGraph: {
-    title: SITE.title,
-    description: SITE.description,
-    locale: "pt_BR",
-    type: "website",
-    siteName: "CLAPE",
-    images: [
-      {
-        url: "/images/forno-frontal.png",
-        width: 1200,
-        height: 630,
-        alt: "Forno CLAPE — Pizza Napolitana Artesanal",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE.title,
-    description: SITE.description,
-  },
 };
 
 export default function RootLayout({
@@ -63,6 +47,7 @@ export default function RootLayout({
         className={`${playfair.variable} ${inter.variable} font-sans antialiased`}
       >
         {children}
+        <SiteAnalytics />
       </body>
     </html>
   );
