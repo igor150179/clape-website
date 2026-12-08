@@ -31,7 +31,7 @@ const rows = [
   {
     label: "Engenharia",
     common: "Genérica",
-    clape: "Sistema patenteado de circulação de ar",
+    clape: "Dupla cúpula com circulação de ar projetada",
   },
   {
     label: "Acabamento",
@@ -58,7 +58,7 @@ export function Comparison() {
         <FadeIn delay={0.08}>
           <div className="mx-auto mb-12 max-w-sm">
             <ProductShot
-              src="/images/forno-lateral-tras.png"
+              src="/images/forno-lateral-tras.jpg"
               alt="Vista lateral traseira do forno CLAPE — estrutura artesanal e acabamento premium"
               aspect="16/10"
               padding="md"

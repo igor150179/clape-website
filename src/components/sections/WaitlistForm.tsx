@@ -48,6 +48,8 @@ export function WaitlistForm() {
   const [form, setForm] = useState<FormData>(initialForm);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [delivered, setDelivered] = useState(false);
+  const [sending, setSending] = useState(false);
   const [whatsappLink, setWhatsappLink] = useState("");
 
   const handleChange = (
@@ -58,7 +60,7 @@ export function WaitlistForm() {
     setErrors((prev) => ({ ...prev, [name]: undefined }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const validationErrors = validate(form);
     if (Object.keys(validationErrors).length > 0) {
@@ -70,13 +72,25 @@ export function WaitlistForm() {
       interestOptions.find((o) => o.value === form.interest)?.label ?? form.interest;
 
     const message = encodeURIComponent(
-      `Olá! Quero entrar na lista de espera CLAPE.\n\nNome: ${form.name}\nE-mail: ${form.email}\nWhatsApp: ${form.whatsapp}\nCidade: ${form.city}\nInteresse: ${interestLabel}`,
+      `Olá! Quero reservar um forno CLAPE.\n\nNome: ${form.name}\nE-mail: ${form.email}\nWhatsApp: ${form.whatsapp}\nCidade: ${form.city}\nInteresse: ${interestLabel}`,
     );
-
-    // TODO: integrar com backend/email — por ora console.log + abre WhatsApp
-    console.log("Lista de espera:", form);
-
     setWhatsappLink(`${WHATSAPP_URL}?text=${message}`);
+
+    setSending(true);
+    let ok = false;
+    try {
+      const res = await fetch("/api/lista-espera", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, interest: interestLabel }),
+      });
+      const data = (await res.json()) as { delivered?: boolean };
+      ok = res.ok && data.delivered === true;
+    } catch {
+      ok = false;
+    }
+    setDelivered(ok);
+    setSending(false);
     setSubmitted(true);
   };
 
@@ -95,8 +109,8 @@ export function WaitlistForm() {
             </h2>
             <p className="mt-4 text-base leading-relaxed text-clape-cream/80 sm:text-lg">
               Os fornos são montados conforme a demanda — e algumas unidades
-              prontas aguardam entrega imediata. Fale comigo no WhatsApp ou
-              deixe seus dados que eu retorno pessoalmente.
+              prontas aguardam entrega imediata. O caminho mais rápido é o
+              WhatsApp: a conversa vem direto comigo, não com atendente.
             </p>
           </div>
         </FadeIn>
@@ -110,13 +124,17 @@ export function WaitlistForm() {
                 className="text-center"
               >
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-clape-orange/20 text-3xl">
-                  ✓
+                  {delivered ? "✓" : "→"}
                 </div>
                 <h3 className="font-display text-xl font-bold text-clape-cream">
-                  Você está na lista!
+                  {delivered
+                    ? "Recebi os seus dados."
+                    : "Falta um passo — o do WhatsApp."}
                 </h3>
                 <p className="mt-2 text-sm text-clape-cream/75">
-                  Agora fale comigo no WhatsApp para garantir sua vaga no próximo lote.
+                  {delivered
+                    ? "Chegou direto para mim e eu respondo pessoalmente. Se quiser adiantar, me chame no WhatsApp: a mensagem já vai preenchida."
+                    : "Não consegui registrar os seus dados aqui agora. Clique abaixo: a mensagem já vai pronta com o que você preencheu, e aí eu recebo de verdade."}
                 </p>
                 <a
                   href={whatsappLink}
@@ -196,10 +214,22 @@ export function WaitlistForm() {
 
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-clape-orange py-4 text-base font-semibold text-white transition hover:bg-clape-amber"
+                  disabled={sending}
+                  className="w-full rounded-full bg-clape-orange py-4 text-base font-semibold text-white transition hover:bg-clape-amber disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Quero ser contatado
+                  {sending ? "Enviando…" : "Quero ser contatado"}
                 </button>
+                <p className="text-center text-xs leading-relaxed text-clape-cream/50">
+                  Os seus dados vão só para mim, para eu te responder sobre o
+                  forno. Nada de lista de disparo.{" "}
+                  <a
+                    href="/privacidade"
+                    className="underline underline-offset-2 transition hover:text-clape-cream"
+                  >
+                    Privacidade
+                  </a>
+                  .
+                </p>
               </form>
             )}
           </div>

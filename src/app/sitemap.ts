@@ -7,6 +7,7 @@ const publicPages: { path: string; priority: number; changeFrequency: MetadataRo
     { path: "/historia", priority: 0.8, changeFrequency: "monthly" },
     { path: "/biscotto", priority: 0.85, changeFrequency: "monthly" },
     { path: "/farinha", priority: 0.75, changeFrequency: "monthly" },
+    { path: "/privacidade", priority: 0.3, changeFrequency: "yearly" },
   ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { FACEBOOK_URL, INSTAGRAM_URL, NAV_LINKS, SITE, YOUTUBE_URL } from "@/lib/constants";
+import {
+  CONTACT_EMAIL,
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
+  NAV_LINKS,
+  SITE,
+  WHATSAPP_URL,
+  YOUTUBE_URL,
+} from "@/lib/constants";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -48,6 +56,28 @@ export function Footer() {
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-clape-dark/60">
               A felicidade só existe quando compartilhada.
             </p>
+            <div className="mt-6 space-y-1 text-sm text-clape-dark/55">
+              <p className="font-semibold text-clape-dark/70">Igor Oliveira</p>
+              <p>Projeto e montagem do forno CLAPE · São Paulo, SP</p>
+              <p>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-clape-orange"
+                >
+                  WhatsApp (11) 94763-2211
+                </a>
+              </p>
+              <p>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="transition hover:text-clape-orange"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+            </div>
           </div>
 
           <div>
@@ -71,6 +101,14 @@ export function Footer() {
                   className="text-sm text-clape-dark/65 transition hover:text-clape-dark"
                 >
                   Reserva
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/privacidade"
+                  className="text-sm text-clape-dark/65 transition hover:text-clape-dark"
+                >
+                  Privacidade e contato
                 </Link>
               </li>
             </ul>

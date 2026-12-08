@@ -59,8 +59,8 @@ export default function HistoriaPage() {
                 <p>
                   Comecei a projetar. Meses de protótipos, testes de isolamento térmico,
                   calibração de chama, importação de pedra Biscotto Saputo diretamente da
-                  Itália. Cada detalhe passou por normas AVPN/DOC. Tubulações certificadas
-                  Inmetro. Válvula de segurança. Ignição elétrica. Parafusos em aço inox.
+                  Itália. Tubulação de gás conforme as normas brasileiras. Válvula de
+                  segurança. Ignição elétrica. Parafusos em aço inox.
                 </p>
                 <p>
                   O forno que nasceu na minha garagem não era apenas funcional — era

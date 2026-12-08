@@ -10,7 +10,6 @@ import { Hero } from "@/components/sections/Hero";
 import { PizzaStyles } from "@/components/sections/PizzaStyles";
 import { Pricing } from "@/components/sections/Pricing";
 import { Story } from "@/components/sections/Story";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { WaitlistForm } from "@/components/sections/WaitlistForm";
 
 export default function Home() {
@@ -26,7 +25,6 @@ export default function Home() {
       <BiscottoHighlight />
       <PizzaStyles />
       <Gallery />
-      <Testimonials />
       <Pricing />
       <FAQ />
       <WaitlistForm />

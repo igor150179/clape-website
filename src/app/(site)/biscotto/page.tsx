@@ -9,7 +9,7 @@ export const metadata = buildPageMetadata({
   description:
     "Descubra por que a pedra Biscotto Saputo italiana legítima é superior à refratária comum. A alma napolitana do forno CLAPE.",
   canonicalPath: "/biscotto",
-  ogImagePath: "/images/pedra-biscotto.png",
+  ogImagePath: "/images/pedra-biscotto.jpg",
   ogImageAlt: "Pedra Biscotto Saputo no forno CLAPE",
 });
 
@@ -26,7 +26,7 @@ export default function BiscottoPage() {
           <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
             <FadeIn>
               <ProductShot
-                src="/images/pedra-biscotto.png"
+                src="/images/pedra-biscotto.jpg"
                 alt="Close da pedra Biscotto Saputo no forno CLAPE"
                 aspect="4/3"
               />
@@ -38,10 +38,10 @@ export default function BiscottoPage() {
                   O que é a Biscotto Saputo?
                 </h2>
                 <p>
-                  A Biscotto di Sorrento — produzida pela Saputo, família italiana com
-                  tradição centenária — é a pedra porosa de origem vulcânica usada nos
-                  fornos das pizzarias mais premiadas de Nápoles. Não é marketing: é
-                  matéria-prima certificada, importada diretamente da Itália.
+                  A Biscotto di Sorrento, da Saputo, é a pedra porosa usada há gerações
+                  nos fornos das pizzarias de Nápoles. É argila da península
+                  sorrentina, queimada em baixa temperatura — e é a mesma pedra que
+                  vem no CLAPE, importada da Itália.
                 </p>
                 <p>
                   Sua estrutura microporosa absorve a umidade da massa e libera calor de

@@ -1,6 +1,5 @@
 import { Check } from "lucide-react";
 import { ZigZagSection } from "@/components/ui/ZigZagSection";
-import { VIDEOS } from "@/lib/videos";
 
 const features = [
   "Corte a laser de alta precisão",
@@ -15,12 +14,8 @@ export function Fabricacao() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ZigZagSection
           videoPosition="left"
-          src={VIDEOS.fabricacaoSolda.mp4}
-          webmSrc={VIDEOS.fabricacaoSolda.webm}
-          poster={VIDEOS.fabricacaoSolda.poster}
-          posterJpg={VIDEOS.fabricacaoSolda.posterJpg}
-          aspectRatio={VIDEOS.fabricacaoSolda.aspectRatio}
-          videoAlt={VIDEOS.fabricacaoSolda.alt}
+          imageSrc="/images/chamine-lateral.jpg"
+          videoAlt="Detalhe da lateral do forno CLAPE: chapa dobrada e solda contínua"
         >
           <div className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-clape-orange">
             <span className="h-px w-8 bg-clape-orange/50" aria-hidden />
@@ -48,7 +43,7 @@ export function Fabricacao() {
             ))}
           </ul>
           <p className="mt-8 font-display text-lg font-semibold text-clape-orange sm:text-xl">
-            Tecnologia que poucos no Brasil dominam. Padrão que ninguém entrega.
+            Feito uma unidade por vez, com o processo de uma peça de engenharia.
           </p>
         </ZigZagSection>
       </div>

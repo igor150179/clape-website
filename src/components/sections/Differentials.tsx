@@ -27,19 +27,19 @@ const items = [
   },
   {
     icon: Layers,
-    title: "Sistema patenteado de dupla cúpula",
-    description: "Circulação de ar otimizada para calor uniforme e chama perfeita.",
+    title: "Dupla cúpula com circulação de ar",
+    description: "Projeto próprio de circulação, para calor mais uniforme na câmara.",
   },
   {
     icon: Flame,
-    title: "Pizzas de até 36cm em 60 segundos",
-    description: "Alta performance napolitana sem comprometer a autenticidade.",
+    title: "Chama viva, calor de pizzaria",
+    description: "Faixa de 160 °C a 500 °C+, com controle de chama na manopla.",
   },
   {
     icon: Zap,
     title: "Corte, dobra e solda a laser",
     description:
-      "Processo industrial de precisão raríssimo no Brasil. Solda a laser invisível, encaixes perfeitos e estrutura indeformável. Engenharia de outro nível.",
+      "Processo de precisão industrial: solda a laser contínua, encaixes milimétricos e estrutura monobloco.",
   },
   {
     icon: Ruler,
@@ -55,7 +55,7 @@ export function Differentials() {
         <FadeIn>
           <SectionHeading
             eyebrow="O forno"
-            title="Por que o CLAPE é diferente de tudo no mercado"
+            title="O que muda num forno feito um a um"
             dark
           />
         </FadeIn>
@@ -77,9 +77,9 @@ export function Differentials() {
               Fogo de pizzaria. Na sua casa.
             </h3>
             <p className="mt-6 text-base leading-relaxed text-clape-cream/80 sm:text-lg">
-              Chama alta, calor instantâneo e controle absoluto. O CLAPE atinge temperatura
-              napolitana em minutos e mantém a faixa ideal para aquela pizza de 60 segundos
-              — cornetta aerada, base cozida, mozzarella derretida na medida.
+              Chama alta e controle na manopla. O CLAPE sobe até a faixa de temperatura
+              napolitana e a segura — base cozida pela pedra, cornicione aerado,
+              mozzarella derretida na medida.
             </p>
           </ZigZagSection>
         </div>

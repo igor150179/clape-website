@@ -28,7 +28,7 @@ export function siteRobots(): NonNullable<Metadata["robots"]> {
   };
 }
 
-export const OG_IMAGE_PATH = "/images/forno-frontal.png";
+export const OG_IMAGE_PATH = "/images/og-clape.jpg";
 
 export function organizationSchemaId(baseUrl = getSiteUrl()): string {
   return `${baseUrl}/#organization`;

@@ -1,11 +1,10 @@
 import { Check } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ZigZagSection } from "@/components/ui/ZigZagSection";
-import { VIDEOS } from "@/lib/videos";
 
 const features = [
-  "Norma AVPN/DOC respeitada em cada detalhe",
-  "Tubulações certificadas Inmetro",
+  "Tubulação e conexões de gás conforme as normas brasileiras",
+  "Pedra Biscotto Saputo italiana, inclusa de fábrica",
   "Válvula de segurança de corte automático",
   "Ignição elétrica de precisão",
   "Parafusos em aço inox de alta resistência",
@@ -20,12 +19,8 @@ export function Engineering() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ZigZagSection
           videoPosition="right"
-          src={VIDEOS.engenhariaMedidas.mp4}
-          webmSrc={VIDEOS.engenhariaMedidas.webm}
-          poster={VIDEOS.engenhariaMedidas.poster}
-          posterJpg={VIDEOS.engenhariaMedidas.posterJpg}
-          aspectRatio={VIDEOS.engenhariaMedidas.aspectRatio}
-          videoAlt={VIDEOS.engenhariaMedidas.alt}
+          imageSrc="/images/detalhe-entrada-oxigenio.jpg"
+          videoAlt="Detalhe da entrada de oxigênio e do acabamento do forno CLAPE"
         >
           <SectionHeading
             eyebrow="Engenharia"

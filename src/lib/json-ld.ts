@@ -20,7 +20,7 @@ export function buildOrganizationJsonLd() {
     "@id": organizationSchemaId(url),
     name: SITE.name,
     url,
-    logo: `${url}/images/forno-frontal.png`,
+    logo: `${url}/images/logo-color.png`,
     description: SITE.description,
     contactPoint: {
       "@type": "ContactPoint",
@@ -64,7 +64,7 @@ export function buildProductJsonLd() {
       availability: "https://schema.org/PreOrder",
       url,
     },
-    image: `${url}/images/forno-frontal.png`,
+    image: `${url}/images/forno-frontal.jpg`,
     category: "Forno de pizza napolitana",
   };
 }

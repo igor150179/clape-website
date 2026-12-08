@@ -53,16 +53,13 @@ export function Pricing() {
                 {product.featured && (
                   <>
                     <ProductShot
-                      src="/images/forno-frontal-2.png"
+                      src="/images/forno-frontal-2.jpg"
                       alt="Forno CLAPE completo — vista frontal com pedra Biscotto inclusa"
                       aspect="16/10"
                       padding="sm"
                       className="mb-6 shadow-lg ring-white/10"
                       sizes="(max-width: 768px) 90vw, 30vw"
                     />
-                    <span className="mb-4 inline-flex w-fit rounded-full bg-clape-orange px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
-                      Mais popular
-                    </span>
                   </>
                 )}
                 <h3 className="font-display text-xl font-bold">{product.name}</h3>

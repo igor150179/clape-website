@@ -64,7 +64,7 @@ export function Hero() {
               animate={reduceMotion ? undefined : { scale: [1, 1.02, 1] }}
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
             >
-              Feito à mão no Brasil · Pizza em 60 segundos
+              Feito à mão no Brasil · Pedra Biscotto italiana
             </motion.span>
 
             <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-clape-cream sm:text-5xl lg:text-6xl xl:text-7xl">

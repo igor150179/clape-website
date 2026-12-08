@@ -1,3 +1,7 @@
+// PARADO EM 07/12/2026 — fora da home.
+// Os tres depoimentos nao foram confirmados pelo Igor: nenhum dos nomes
+// aparece nos arquivos da Clape. Enquanto nao houver cliente real com
+// autorizacao, esta secao nao volta para a pagina.
 import { Quote } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionHeading } from "@/components/ui/SectionHeading";
