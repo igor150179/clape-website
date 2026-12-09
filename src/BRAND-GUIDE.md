@@ -69,8 +69,11 @@ Em texto corrido: **CLAPE**, caixa alta, sem acento.
   (exceção: plataformas como a Hotmart, nos produtos editoriais).
 - Disponibilidade: "Cada CLAPE é montado conforme a demanda. De tempos em
   tempos, unidades prontas saem do ateliê para entrega imediata."
-- **Chamada principal da home: reservar.** O WhatsApp é o caminho
-  secundário, como link, não como segundo botão do mesmo peso.
+- **A chamada é "Falar com a CLAPE"**, decisão do Igor em 09/12/2026 —
+  antes era "Falar com o Igor". Um botão laranja por tela; a reserva é o
+  caminho secundário, como link, nunca um segundo botão do mesmo peso.
+- A voz do texto continua em primeira pessoa: quem escreve é o Igor. O que
+  mudou foi o rótulo do botão, não o tom das frases.
 - Imagem gerada é **declarada como ilustração**. Nunca posa de fotografia.
 - Sem urgência falsa, sem "certificado AVPN", sem "patenteado", sem
   estatística inventada, sem depoimento não confirmado.

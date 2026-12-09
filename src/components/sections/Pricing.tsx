@@ -90,7 +90,7 @@ export function Pricing() {
                       : "border border-clape-dark/20 text-clape-dark hover:border-clape-orange hover:text-clape-orange",
                   )}
                 >
-                  Falar com o Igor
+                  Falar com a CLAPE
                 </a>
               </article>
             </FadeIn>
@@ -99,7 +99,7 @@ export function Pricing() {
 
         <FadeIn delay={0.3}>
           <p className="mt-10 text-center text-sm font-medium text-clape-dark/60">
-            Produção artesanal. Fale com o Igor sobre disponibilidade e prazos.
+            Produção artesanal. Chame no WhatsApp para saber de disponibilidade e prazos.
           </p>
         </FadeIn>
       </div>

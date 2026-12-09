@@ -93,7 +93,7 @@ export function Hero() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-full bg-clape-orange px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-clape-amber hover:shadow-glow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clape-amber focus-visible:ring-offset-2 focus-visible:ring-offset-clape-dark-deep"
               >
-                Falar com o Igor
+                Falar com a CLAPE
               </a>
 
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">

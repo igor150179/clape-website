@@ -3,9 +3,13 @@ export const SITE = {
   title: "CLAPE | Forno de Pizza Napolitana Artesanal",
   description:
     "Forno de pizza napolitana artesanal brasileiro com pedra Biscotto italiana legítima. Compacto, feito à mão, uma unidade por vez. Entre na lista de espera.",
-  headline: "O fogo de Nápoles, feito à mão para a sua mesa.",
+  // Encurtado em 09/12/2026, a pedido do Diretor de Arte: com a Jost, a
+  // frase anterior ("O fogo de Nápoles, feito à mão para a sua mesa.")
+  // ocupava quatro linhas e um terço do hero. O "feito à mão" não se perdeu:
+  // desceu para a linha de apoio, onde cabe sem competir com o título.
+  headline: "O fogo de Nápoles na sua mesa.",
   subheadline:
-    "Cada forno CLAPE é construído um a um, no Brasil — pedra Biscotto Saputo legítima, dupla cúpula e solda a laser invisível. Para reunir quem você ama.",
+    "Feito à mão, um a um, no Brasil — pedra Biscotto Saputo legítima, dupla cúpula e solda a laser invisível. Para reunir quem você ama.",
   availability:
     "Cada CLAPE é montado conforme a demanda. De tempos em tempos, unidades prontas saem do ateliê para entrega imediata.",
 } as const;
@@ -21,12 +25,14 @@ export const FARINHA_CHECKOUT_URL =
 export const CONTACT_EMAIL = "contato@clape.com.br";
 export const FARINHA_SUPPORT_EMAIL = CONTACT_EMAIL;
 
+// Cinco itens, não sete. "Engenharia" e "Fabricação" saíram do menu em
+// 09/12/2026, por indicação do Diretor de Arte: com o logo maior eram dez
+// elementos na primeira faixa da tela, e as duas prometem a mesma coisa para
+// quem está chegando. As seções continuam no lugar, logo abaixo de "O Forno".
 export const NAV_LINKS = [
   { label: "O Forno", href: "/#diferenciais" },
   { label: "O Padrão CLAPE", href: "/#padrao" },
   { label: "A Pedra Biscotto", href: "/#biscotto" },
-  { label: "Engenharia", href: "/#engenharia" },
-  { label: "Fabricação", href: "/#fabricacao" },
   { label: "História", href: "/historia" },
   { label: "FAQ", href: "/#faq" },
 ] as const;

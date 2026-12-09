@@ -64,7 +64,7 @@ export function Navbar() {
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-full bg-clape-orange px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-clape-amber hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clape-amber focus-visible:ring-offset-2"
             >
-              Falar com o Igor
+              Falar com a CLAPE
             </a>
           </div>
 
@@ -122,7 +122,7 @@ export function Navbar() {
                 className="mt-10 inline-flex items-center justify-center rounded-full bg-clape-orange px-6 py-3 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-clape-amber hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clape-amber"
                 onClick={() => setMobileOpen(false)}
               >
-                Falar com o Igor
+                Falar com a CLAPE
               </a>
               <Link
                 href="/#lista-espera"

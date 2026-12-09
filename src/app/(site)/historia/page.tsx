@@ -100,7 +100,7 @@ export default function HistoriaPage() {
                 rel="noopener noreferrer"
                 className="mt-10 inline-flex items-center justify-center rounded-full bg-clape-orange px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-clape-amber hover:shadow-glow-lg"
               >
-                Falar com o Igor
+                Falar com a CLAPE
               </a>
             </FadeIn>
           </div>
