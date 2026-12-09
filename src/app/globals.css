@@ -20,6 +20,71 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ---------------------------------------------------------------------------
+   Revelação de conteúdo — 09/12/2026
+
+   Antes desta data, 74 elementos da home saíam do servidor com
+   `opacity: 0` escrito no HTML, e só apareciam quando o JavaScript do
+   framer-motion rodava. Se o JS falhasse, demorasse, fosse bloqueado, ou se
+   a animação não disparasse (aba em segundo plano, aparelho lento), a página
+   ficava em branco com o conteúdo lá dentro, invisível.
+
+   Agora o padrão é VISÍVEL. A animação é um acréscimo: acontece onde o
+   navegador suporta linha do tempo de scroll em CSS, não depende de
+   JavaScript nenhum, e some sozinha para quem pediu menos movimento.
+   --------------------------------------------------------------------------- */
+
+@keyframes clape-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 28px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal {
+  /* sem animação, fica assim: visível. É o estado seguro. */
+  opacity: 1;
+  transform: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: clape-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover var(--reveal-end, 26%);
+      will-change: opacity, transform;
+    }
+  }
+}
+
+.reveal-up { --reveal-y: 28px; --reveal-x: 0; }
+.reveal-down { --reveal-y: -28px; --reveal-x: 0; }
+.reveal-left { --reveal-y: 0; --reveal-x: 28px; }
+.reveal-right { --reveal-y: 0; --reveal-x: -28px; }
+.reveal-none { --reveal-y: 0; --reveal-x: 0; }
+
+/* O vídeo de fundo do hero. Quem pediu menos movimento fica só com o pôster,
+   que já está por baixo. A regra é CSS: não depende de JavaScript. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+}
+
+
+/* A barra de navegação é fixa e tem 84 px. Sem esta margem, quem chega por
+   âncora — "Reservar", os links do menu — aterrissa com o título escondido
+   atrás dela. */
+:target,
+section[id] {
+  scroll-margin-top: 96px;
+}
+
 body {
   background-color: var(--clape-dark);
   color: var(--clape-cream);

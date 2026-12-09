@@ -73,7 +73,7 @@ export function Differentials() {
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-clape-orange">
               Performance napolitana
             </p>
-            <h3 className="font-display text-2xl font-bold tracking-tight text-clape-cream sm:text-3xl lg:text-4xl">
+            <h3 className="font-display text-2xl font-semibold tracking-tight text-clape-cream sm:text-3xl lg:text-4xl">
               Fogo de pizzaria. Na sua casa.
             </h3>
             <p className="mt-6 text-base leading-relaxed text-clape-cream/80 sm:text-lg">

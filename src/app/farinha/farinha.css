@@ -1,19 +1,22 @@
 :root {
-  --farinha-ink: #2b2b2b;
-  --farinha-head: #1d1d1d;
-  --farinha-muted: #7a7a7a;
-  --farinha-orange: #f47920;
-  --farinha-amber: #f89c1b;
-  --farinha-slate: #333b41;
-  --farinha-cream: #faf4e8;
-  --farinha-rule: #e7e7e7;
+  /* Tokens do manual da marca v2 (09/12/2026). Antes desta data a página
+     tinha paleta própria: tinta #2b2b2b, creme #faf4e8, régua #e7e7e7. */
+  --farinha-ink: #4a5157;      /* texto corrido */
+  --farinha-head: #333B41;     /* Grafite */
+  --farinha-muted: #8d9499;
+  --farinha-orange: #F47920;   /* Chama */
+  --farinha-amber: #F89C1B;    /* Brasa */
+  --farinha-slate: #333B41;    /* Grafite */
+  --farinha-cream: #F7F4EF;    /* Farinha */
+  --farinha-rule: #E4E1DC;     /* Névoa */
+  --farinha-agua: #307496;     /* Água — o sinal da família Edu */
 }
 
 .farinha-page {
   font-family: var(--font-farinha-sans), system-ui, sans-serif;
   color: var(--farinha-ink);
-  line-height: 1.65;
-  background: #fff;
+  line-height: 1.6;
+  background: var(--farinha-cream);
 }
 
 .farinha-page img {
@@ -28,39 +31,44 @@
 }
 
 .farinha-page .kicker {
-  font-family: var(--font-farinha-hand), cursive;
-  font-weight: 700;
+  /* Era Caveat, cursiva. O manual não aceita letra manuscrita: página 15. */
+  font-family: var(--font-farinha-display), sans-serif;
+  font-weight: 600;
   color: var(--farinha-orange);
-  font-size: 1.7rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   line-height: 1;
 }
 
 .farinha-page h1,
 .farinha-page h2 {
-  font-family: var(--font-farinha-display), Georgia, serif;
+  font-family: var(--font-farinha-display), "Futura", sans-serif;
   color: var(--farinha-head);
   line-height: 1.12;
 }
 
 .farinha-page h1 {
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(2.1rem, 5.4vw, 3.4rem);
 }
 
+/* Ênfase por cor, não por itálico: a Jost não tem itálico verdadeiro e o
+   navegador sintetiza uma inclinação falsa. Manual da marca v2, página 10. */
 .farinha-page h1 em,
 .farinha-page h2 em {
-  font-style: italic;
+  font-style: normal;
   color: var(--farinha-orange);
 }
 
 .farinha-page h2 {
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(1.6rem, 3.6vw, 2.3rem);
   margin-bottom: 0.9rem;
 }
 
 .farinha-page .sub {
-  font-family: var(--font-farinha-serif), Georgia, serif;
+  font-family: var(--font-farinha-sans), system-ui, sans-serif;
   font-style: italic;
   color: #555;
   font-size: clamp(1.05rem, 2.2vw, 1.3rem);
@@ -78,7 +86,7 @@
     var(--farinha-amber)
   );
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.12rem;
   padding: 17px 38px;
   border-radius: 60px;
@@ -166,7 +174,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 600;
   transform: rotate(8deg);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
@@ -210,12 +218,12 @@
   position: absolute;
   left: 4px;
   color: var(--farinha-orange);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .farinha-page .dor .virada {
   margin-top: 20px;
-  font-family: var(--font-farinha-serif), serif;
+  font-family: var(--font-farinha-sans), system-ui, sans-serif;
   font-style: italic;
   font-size: 1.12rem;
   color: var(--farinha-slate);
@@ -250,7 +258,7 @@
 }
 
 .farinha-page .card h3 {
-  font-family: var(--font-farinha-display), serif;
+  font-family: var(--font-farinha-display), "Futura", sans-serif;
   font-size: 1.12rem;
   margin: 10px 0 6px;
   color: var(--farinha-head);
@@ -266,7 +274,7 @@
   margin-top: 12px;
   background: var(--farinha-cream);
   color: var(--farinha-orange);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.8rem;
   padding: 4px 12px;
   border-radius: 30px;
@@ -309,7 +317,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* números */
@@ -327,7 +335,7 @@
 }
 
 .farinha-page .num b {
-  font-family: var(--font-farinha-display), serif;
+  font-family: var(--font-farinha-display), "Futura", sans-serif;
   font-size: 2.3rem;
   color: var(--farinha-amber);
   display: block;
@@ -385,8 +393,8 @@
 }
 
 .farinha-page .valor {
-  font-family: var(--font-farinha-display), serif;
-  font-weight: 900;
+  font-family: var(--font-farinha-display), "Futura", sans-serif;
+  font-weight: 600;
   font-size: 3rem;
   color: var(--farinha-head);
   line-height: 1.05;
@@ -462,7 +470,7 @@
 }
 
 .farinha-page summary {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--farinha-slate);
   cursor: pointer;
   font-size: 1.02rem;

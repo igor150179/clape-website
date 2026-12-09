@@ -50,7 +50,7 @@ export function Testimonials() {
         </div>
 
         <FadeIn delay={0.3}>
-          <p className="mt-12 text-center font-display text-xl font-bold text-clape-amber sm:text-2xl">
+          <p className="mt-12 text-center font-display text-xl font-semibold text-clape-amber sm:text-2xl">
             Forno artesanal. Produção e entrega limitadas.
           </p>
         </FadeIn>

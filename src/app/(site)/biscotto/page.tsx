@@ -25,16 +25,18 @@ export default function BiscottoPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
             <FadeIn>
+              {/* Quadrada: o arquivo é 1600 × 1618. Em caixa 4/3 sobravam
+                  tarjas brancas dos dois lados. 09/12/2026. */}
               <ProductShot
                 src="/images/pedra-biscotto.jpg"
                 alt="Close da pedra Biscotto Saputo no forno CLAPE"
-                aspect="4/3"
+                aspect="square"
               />
             </FadeIn>
 
             <FadeIn delay={0.1}>
               <div className="space-y-6 text-base leading-relaxed text-clape-dark/80 sm:text-lg">
-                <h2 className="font-display text-2xl font-bold text-clape-dark sm:text-3xl">
+                <h2 className="font-display text-2xl font-semibold text-clape-dark sm:text-3xl">
                   O que é a Biscotto Saputo?
                 </h2>
                 <p>
@@ -57,7 +59,7 @@ export default function BiscottoPage() {
       <section className="bg-clape-dark py-16 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <FadeIn>
-            <h2 className="font-display text-2xl font-bold text-clape-cream sm:text-3xl">
+            <h2 className="font-display text-2xl font-semibold text-clape-cream sm:text-3xl">
               Biscotto vs. Cordierite: a diferença real
             </h2>
           </FadeIn>
@@ -94,7 +96,7 @@ export default function BiscottoPage() {
       <section className="bg-clape-cream py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <FadeIn>
-            <h2 className="font-display text-2xl font-bold text-clape-dark sm:text-3xl">
+            <h2 className="font-display text-2xl font-semibold text-clape-dark sm:text-3xl">
               A Biscotto vem inclusa no CLAPE
             </h2>
             <p className="mt-4 text-base leading-relaxed text-clape-dark/70 sm:text-lg">

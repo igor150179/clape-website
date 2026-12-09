@@ -6,18 +6,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { NAV_LINKS, WHATSAPP_URL } from "@/lib/constants";
-import { cn } from "@/lib/utils";
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -28,14 +19,13 @@ export function Navbar() {
 
   return (
     <>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          scrolled
-            ? "border-b border-white/10 bg-clape-dark/95 shadow-lg backdrop-blur-md"
-            : "bg-transparent",
-        )}
-      >
+      {/*
+        A barra tem fundo SEMPRE. Antes ela era transparente no topo e só
+        ganhava fundo depois de 40 px de rolagem, por um ouvinte de scroll em
+        JavaScript — e enquanto isso o logo passava por cima de texto e foto.
+        Agora é CSS puro: nada a esperar, nada que possa falhar. 09/12/2026.
+      */}
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-clape-dark/92 shadow-lg backdrop-blur-md">
         <nav
           className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"
           aria-label="Navegação principal"
@@ -57,12 +47,22 @@ export function Navbar() {
             ))}
           </ul>
 
-          <div className="hidden lg:block">
+          {/*
+            Um botão laranja só, e ele é o WhatsApp — regra do dono, no guia
+            de marca. A reserva fica como link ao lado.
+          */}
+          <div className="hidden items-center gap-5 lg:flex">
+            <Link
+              href="/#lista-espera"
+              className="text-sm font-semibold text-clape-cream/80 underline decoration-clape-cream/30 underline-offset-4 transition hover:text-clape-amber hover:decoration-clape-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clape-amber"
+            >
+              Reservar
+            </Link>
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center rounded-full bg-clape-orange px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-clape-amber hover:shadow-glow"
+              className="inline-flex items-center rounded-full bg-clape-orange px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-clape-amber hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clape-amber focus-visible:ring-offset-2"
             >
               Falar com o Igor
             </a>
@@ -119,11 +119,18 @@ export function Navbar() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-10 inline-flex items-center justify-center rounded-full bg-clape-orange px-6 py-3 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-clape-amber hover:shadow-glow"
+                className="mt-10 inline-flex items-center justify-center rounded-full bg-clape-orange px-6 py-3 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-clape-amber hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clape-amber"
                 onClick={() => setMobileOpen(false)}
               >
                 Falar com o Igor
               </a>
+              <Link
+                href="/#lista-espera"
+                className="mt-5 text-base font-semibold text-clape-cream/80 underline decoration-clape-cream/30 underline-offset-4 transition hover:text-clape-amber"
+                onClick={() => setMobileOpen(false)}
+              >
+                Prefiro deixar os meus dados
+              </Link>
             </motion.div>
           </>
         )}

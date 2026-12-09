@@ -47,7 +47,7 @@ export function ZigZagSection({
         <ProductShot
           src={imageSrc ?? "/images/forno-frontal.jpg"}
           alt={videoAlt}
-          aspect="4/3"
+          aspect="square"
         />
       )}
     </FadeIn>

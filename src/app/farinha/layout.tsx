@@ -1,39 +1,22 @@
-import {
-  Caveat,
-  Lora,
-  Playfair_Display,
-  Source_Sans_3,
-} from "next/font/google";
+import { Inter, Jost } from "next/font/google";
 import { buildPageMetadata } from "@/lib/page-meta";
 import "./farinha.css";
 
-const playfair = Playfair_Display({
+// A /farinha é CLAPE Edu. Usa as duas fontes do sistema, como todo o resto.
+// Antes desta data a página carregava quatro fontes próprias — Playfair, Lora,
+// Source Sans e Caveat — nenhuma delas da marca.
+// Manual da marca v2, 09/12/2026, páginas 10 a 12.
+const jost = Jost({
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
   variable: "--font-farinha-display",
   display: "swap",
 });
 
-const lora = Lora({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-farinha-serif",
-  display: "swap",
-});
-
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["300", "400", "600"],
   variable: "--font-farinha-sans",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-farinha-hand",
   display: "swap",
 });
 
@@ -56,7 +39,7 @@ export default function FarinhaLayout({
 }>) {
   return (
     <div
-      className={`farinha-page ${playfair.variable} ${lora.variable} ${sourceSans.variable} ${caveat.variable}`}
+      className={`farinha-page ${jost.variable} ${inter.variable}`}
     >
       {children}
     </div>

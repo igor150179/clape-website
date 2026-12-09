@@ -1,6 +1,5 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
+// Sem "use client": depois que a revelação virou CSS, esta seção não precisa
+// de JavaScript nenhum no navegador.
 import { Check, Minus } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { ProductShot } from "@/components/ui/ProductShot";
@@ -41,8 +40,6 @@ const rows = [
 ];
 
 export function Comparison() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section id="padrao" className="bg-clape-cream py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -57,10 +54,17 @@ export function Comparison() {
 
         <FadeIn delay={0.08}>
           <div className="mx-auto mb-12 max-w-sm">
+            {/*
+              Foto de frente, a pedido do Igor em 09/12/2026 — era a vista
+              lateral traseira. E proporção quadrada: os arquivos de produto
+              são 1600 × 1618, quase quadrados. Dentro de uma caixa 16/10 eles
+              ficavam com tarjas brancas dos dois lados e o forno aparecia
+              pequeno.
+            */}
             <ProductShot
-              src="/images/forno-lateral-tras.jpg"
-              alt="Vista lateral traseira do forno CLAPE — estrutura artesanal e acabamento premium"
-              aspect="16/10"
+              src="/images/forno-frontal.jpg"
+              alt="Forno CLAPE visto de frente, com a boca e a pedra Biscotto à mostra"
+              aspect="square"
               padding="md"
             />
           </div>
@@ -77,37 +81,24 @@ export function Comparison() {
                   <th className="bg-clape-dark/5 px-4 py-4 font-display font-semibold text-clape-dark/45 sm:px-6">
                     O Forno Comum
                   </th>
-                  <th className="bg-clape-dark px-4 py-4 font-display font-bold text-clape-cream sm:px-6">
+                  <th className="bg-clape-dark px-4 py-4 font-display font-semibold text-clape-cream sm:px-6">
                     O CLAPE
                   </th>
                 </tr>
               </thead>
-              <motion.tbody
-                initial={reduceMotion ? false : "hidden"}
-                whileInView={reduceMotion ? undefined : "visible"}
-                viewport={{ once: true, margin: "-40px" }}
-                variants={{
-                  hidden: {},
-                  visible: { transition: { staggerChildren: 0.07 } },
-                }}
-              >
+              {/*
+                As linhas da tabela entravam escalonadas pelo framer-motion,
+                com opacity: 0 no HTML do servidor — invisíveis se o
+                JavaScript não rodasse. Agora nascem visíveis e o escalonamento
+                é CSS, pela classe .reveal. 09/12/2026.
+              */}
+              <tbody>
                 {rows.map((row, i) => (
-                  <motion.tr
+                  <tr
                     key={row.label}
-                    variants={
-                      reduceMotion
-                        ? undefined
-                        : {
-                            hidden: { opacity: 0, y: 12 },
-                            visible: {
-                              opacity: 1,
-                              y: 0,
-                              transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-                            },
-                          }
-                    }
+                    style={{ "--reveal-end": `${26 + i * 3}%`, "--reveal-y": "12px" } as React.CSSProperties}
                     className={cn(
-                      "border-b border-clape-dark/5",
+                      "reveal reveal-up border-b border-clape-dark/5",
                       i % 2 === 0 ? "bg-white/50" : "bg-clape-cream",
                     )}
                   >
@@ -129,9 +120,9 @@ export function Comparison() {
                         {row.clape}
                       </span>
                     </td>
-                  </motion.tr>
+                  </tr>
                 ))}
-              </motion.tbody>
+              </tbody>
             </table>
           </div>
         </FadeIn>

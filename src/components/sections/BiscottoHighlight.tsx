@@ -4,8 +4,11 @@ import { ZigZagSection } from "@/components/ui/ZigZagSection";
 import { VIDEOS } from "@/lib/videos";
 
 export function BiscottoHighlight() {
+  // Escura: a alternância clara/escura a cada seção é regra do manual da
+  // marca v2, página 18. E a pedra é o assunto mais material do site —
+  // fundo escuro é o que a faz aparecer.
   return (
-    <section id="biscotto" className="bg-clape-cream py-20 sm:py-28">
+    <section id="biscotto" className="bg-clape-dark py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ZigZagSection
           videoPosition="left"
@@ -19,11 +22,11 @@ export function BiscottoHighlight() {
           <SectionHeading
             eyebrow="A pedra"
             title="A alma napolitana: pedra Biscotto Saputo legítima"
-            dark={false}
+            dark
             align="left"
             className="mb-6"
           />
-          <div className="space-y-4 text-base leading-relaxed text-clape-dark/80 sm:text-lg">
+          <div className="space-y-4 text-base leading-relaxed text-clape-cream/80 sm:text-lg">
             <p>
               A maioria dos fornos compactos usa pedras refratárias comuns — cordierite —
               que queimam a base, esquentam de forma irregular e nunca chegam perto da

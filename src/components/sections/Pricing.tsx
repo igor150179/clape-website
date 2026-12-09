@@ -55,14 +55,14 @@ export function Pricing() {
                     <ProductShot
                       src="/images/forno-frontal-2.jpg"
                       alt="Forno CLAPE completo — vista frontal com pedra Biscotto inclusa"
-                      aspect="16/10"
+                      aspect="square"
                       padding="sm"
                       className="mb-6 shadow-lg ring-white/10"
                       sizes="(max-width: 768px) 90vw, 30vw"
                     />
                   </>
                 )}
-                <h3 className="font-display text-xl font-bold">{product.name}</h3>
+                <h3 className="font-display text-xl font-semibold">{product.name}</h3>
                 <p
                   className={cn(
                     "mt-3 text-xs font-semibold uppercase tracking-[0.14em]",

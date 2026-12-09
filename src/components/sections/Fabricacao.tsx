@@ -21,7 +21,7 @@ export function Fabricacao() {
             <span className="h-px w-8 bg-clape-orange/50" aria-hidden />
             Fabricação de precisão
           </div>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-clape-dark sm:text-4xl lg:text-5xl">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-clape-dark sm:text-4xl lg:text-5xl">
             Feito como nenhum outro forno no Brasil.
           </h2>
           <p className="mt-6 text-base leading-relaxed text-clape-dark/70 sm:text-lg">

@@ -1,46 +1,41 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type FadeInProps = {
   children: ReactNode;
   className?: string;
+  /** Atraso em segundos. Vira um deslocamento na faixa de revelação. */
   delay?: number;
   direction?: "up" | "down" | "left" | "right" | "none";
 };
 
-const offsets = {
-  up: { y: 28, x: 0 },
-  down: { y: -28, x: 0 },
-  left: { x: 28, y: 0 },
-  right: { x: -28, y: 0 },
-  none: { x: 0, y: 0 },
-};
-
+/**
+ * Revela o conteúdo conforme ele entra na tela.
+ *
+ * O conteúdo nasce VISÍVEL e a animação é um acréscimo feito só em CSS, com
+ * linha do tempo de scroll. Antes de 09/12/2026 este componente usava
+ * framer-motion com `opacity: 0` no HTML do servidor: a página inteira
+ * dependia do JavaScript rodar para aparecer, e ficava em branco quando ele
+ * não rodava. Agora, se nada funcionar, o pior caso é não ter animação.
+ *
+ * Não é mais um componente de cliente: não envia JavaScript nenhum.
+ */
 export function FadeIn({
   children,
   className,
   delay = 0,
   direction = "up",
 }: FadeInProps) {
-  const reduceMotion = useReducedMotion();
-  const offset = offsets[direction];
-
-  if (reduceMotion) {
-    return <div className={cn(className)}>{children}</div>;
-  }
+  // Cada 0,1 s de atraso empurra o fim da faixa em 4%, o que recria o
+  // escalonamento sem temporizador e sem JavaScript.
+  const end = Math.min(26 + delay * 40, 70);
 
   return (
-    <motion.div
-      className={cn(className)}
-      initial={{ opacity: 0, x: offset.x, y: offset.y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+    <div
+      className={cn("reveal", `reveal-${direction}`, className)}
+      style={{ "--reveal-end": `${end}%` } as React.CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

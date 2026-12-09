@@ -42,7 +42,7 @@ export function SectionHeading({
       <FadeIn delay={0.05}>
         <h2
           className={cn(
-            "font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl lg:text-5xl",
+            "font-display text-3xl font-semibold tracking-[-0.02em] sm:text-4xl lg:text-5xl",
             dark ? "text-clape-cream" : "text-clape-dark",
           )}
         >

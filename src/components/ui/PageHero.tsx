@@ -18,7 +18,7 @@ export function PageHero({ title, subtitle, className }: PageHeroProps) {
       <div className="absolute inset-0 bg-gradient-to-b from-clape-orange/10 to-transparent" />
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <FadeIn>
-          <h1 className="font-display text-4xl font-bold tracking-[-0.02em] text-clape-cream sm:text-5xl lg:text-6xl">
+          <h1 className="font-display text-4xl font-semibold tracking-[-0.02em] text-clape-cream sm:text-5xl lg:text-6xl">
             {title}
           </h1>
           {subtitle && (

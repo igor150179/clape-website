@@ -3,15 +3,17 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PIZZA_STYLES } from "@/lib/constants";
 
 export function PizzaStyles() {
+  // Clara: fecha a alternância entre a Pedra (escura) e a Galeria (escura).
+  // Manual da marca v2, página 18.
   return (
-    <section className="bg-clape-dark py-20 sm:py-28">
+    <section className="bg-clape-cream py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <SectionHeading
             eyebrow="Versatilidade"
             title="Um forno. Infinitos estilos."
             subtitle="De 160°C a mais de 500°C. Você no controle."
-            dark
+            dark={false}
           />
         </FadeIn>
 
@@ -20,7 +22,7 @@ export function PizzaStyles() {
             {PIZZA_STYLES.map((style, i) => (
               <span
                 key={style}
-                className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-clape-cream transition hover:border-clape-orange hover:bg-clape-orange/10 hover:text-clape-amber"
+                className="rounded-full border border-clape-dark/15 bg-white px-5 py-2.5 text-sm font-medium text-clape-dark transition hover:border-clape-orange hover:bg-clape-orange/10 hover:text-clape-orange"
                 style={{ animationDelay: `${i * 50}ms` }}
               >
                 {style}

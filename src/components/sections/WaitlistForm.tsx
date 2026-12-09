@@ -104,13 +104,14 @@ export function WaitlistForm() {
       <div className="relative mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="text-center">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-clape-cream sm:text-4xl lg:text-5xl">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-clape-cream sm:text-4xl lg:text-5xl">
               Reserve o seu CLAPE.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-clape-cream/80 sm:text-lg">
               Os fornos são montados conforme a demanda — e algumas unidades
-              prontas aguardam entrega imediata. O caminho mais rápido é o
-              WhatsApp: a conversa vem direto comigo, não com atendente.
+              prontas aguardam entrega imediata. Se preferir não falar agora,
+              deixe os seus dados aqui: eu respondo no seu WhatsApp,
+              pessoalmente. Não é lista de disparo.
             </p>
           </div>
         </FadeIn>
@@ -126,7 +127,7 @@ export function WaitlistForm() {
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-clape-orange/20 text-3xl">
                   {delivered ? "✓" : "→"}
                 </div>
-                <h3 className="font-display text-xl font-bold text-clape-cream">
+                <h3 className="font-display text-xl font-semibold text-clape-cream">
                   {delivered
                     ? "Recebi os seus dados."
                     : "Falta um passo — o do WhatsApp."}

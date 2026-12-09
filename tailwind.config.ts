@@ -14,7 +14,7 @@ const config: Config = {
         "clape-amber": "#F89C1B", // Laranja Brasa
       },
       fontFamily: {
-        display: ["var(--font-playfair)", "Georgia", "serif"],
+        display: ["var(--font-display)", "Futura", "Century Gothic", "sans-serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       backgroundImage: {

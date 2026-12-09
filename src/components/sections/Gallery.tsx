@@ -29,15 +29,19 @@ export function Gallery() {
     };
   }, [activeIndex]);
 
+  // Escura de propósito: separa a galeria da seção de encomenda, que vem
+  // logo abaixo e é clara. Duas claras seguidas só quando é a mesma ideia —
+  // manual da marca v2, página 18. E foto recortada em fundo branco aparece
+  // melhor sobre escuro do que sobre creme.
   return (
-    <section className="bg-clape-cream py-20 sm:py-28">
+    <section className="bg-clape-dark py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <SectionHeading
             eyebrow="Em detalhe"
             title="O CLAPE de perto."
             subtitle="Acabamento, engenharia e materiais — sem atalhos."
-            dark={false}
+            dark
           />
         </FadeIn>
 
@@ -46,7 +50,7 @@ export function Gallery() {
             <FadeIn key={image.src} delay={i * 0.06}>
               <button
                 type="button"
-                className="group mb-4 block w-full overflow-hidden rounded-xl bg-white p-3 shadow-lg ring-1 ring-clape-dark/5 transition-all duration-400 ease-out hover:scale-[1.02] hover:shadow-[0_28px_70px_-28px_rgba(26,29,35,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-clape-orange sm:p-4"
+                className="group mb-4 block w-full overflow-hidden rounded-xl bg-clape-cream p-3 shadow-lg ring-1 ring-white/10 transition-all duration-400 ease-out hover:scale-[1.02] hover:shadow-[0_28px_70px_-28px_rgba(26,29,35,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-clape-orange sm:p-4"
                 onClick={() => setActiveIndex(i)}
                 aria-label={`Ampliar ${image.alt}`}
               >
@@ -91,7 +95,7 @@ export function Gallery() {
               <X className="h-6 w-6" />
             </button>
             <motion.div
-              className="relative max-h-[85vh] w-full max-w-4xl overflow-hidden rounded-xl bg-white p-4 sm:p-6"
+              className="relative max-h-[85vh] w-full max-w-4xl overflow-hidden rounded-xl bg-clape-cream p-4 sm:p-6"
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}

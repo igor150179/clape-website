@@ -25,7 +25,7 @@ export default function PrivacidadePage() {
           <FadeIn>
             <div className="space-y-10 text-base leading-relaxed text-clape-dark/80 sm:text-lg">
               <div>
-                <h2 className="font-display text-2xl font-bold text-clape-dark">
+                <h2 className="font-display text-2xl font-semibold text-clape-dark">
                   Quem responde por este site
                 </h2>
                 <p className="mt-4">
@@ -57,7 +57,7 @@ export default function PrivacidadePage() {
               </div>
 
               <div>
-                <h2 className="font-display text-2xl font-bold text-clape-dark">
+                <h2 className="font-display text-2xl font-semibold text-clape-dark">
                   O que este site coleta
                 </h2>
                 <p className="mt-4">
@@ -75,7 +75,7 @@ export default function PrivacidadePage() {
               </div>
 
               <div>
-                <h2 className="font-display text-2xl font-bold text-clape-dark">
+                <h2 className="font-display text-2xl font-semibold text-clape-dark">
                   Área das calculadoras
                 </h2>
                 <p className="mt-4">
@@ -87,7 +87,7 @@ export default function PrivacidadePage() {
               </div>
 
               <div>
-                <h2 className="font-display text-2xl font-bold text-clape-dark">
+                <h2 className="font-display text-2xl font-semibold text-clape-dark">
                   Seus direitos
                 </h2>
                 <p className="mt-4">
@@ -105,7 +105,7 @@ export default function PrivacidadePage() {
               </div>
 
               <div>
-                <h2 className="font-display text-2xl font-bold text-clape-dark">
+                <h2 className="font-display text-2xl font-semibold text-clape-dark">
                   Sobre o que está escrito no site
                 </h2>
                 <p className="mt-4">

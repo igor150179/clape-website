@@ -36,7 +36,7 @@ export default function HistoriaPage() {
 
             <FadeIn delay={0.1} className="lg:col-span-3">
               <div className="space-y-6 text-base leading-relaxed text-clape-dark/80 sm:text-lg">
-                <h2 className="font-display text-2xl font-bold text-clape-dark">
+                <h2 className="font-display text-2xl font-semibold text-clape-dark">
                   Antes da pandemia, a Itália
                 </h2>
                 <p>
@@ -53,7 +53,7 @@ export default function HistoriaPage() {
                   alma. Nenhum entregava o que eu tinha provado em Nápoles.
                 </p>
 
-                <h2 className="font-display pt-4 text-2xl font-bold text-clape-dark">
+                <h2 className="font-display pt-4 text-2xl font-semibold text-clape-dark">
                   Engenharia na garagem
                 </h2>
                 <p>
@@ -72,7 +72,7 @@ export default function HistoriaPage() {
                   CLAPE é a junção de Clara e Pedro — a razão de tudo.
                 </blockquote>
 
-                <h2 className="font-display pt-4 text-2xl font-bold text-clape-dark">
+                <h2 className="font-display pt-4 text-2xl font-semibold text-clape-dark">
                   Clara + Pedro = CLAPE
                 </h2>
                 <p>
@@ -82,7 +82,7 @@ export default function HistoriaPage() {
                   chamas e a razão de eu querer reunir famílias em torno de uma mesa.
                 </p>
 
-                <h2 className="font-display pt-4 text-2xl font-bold text-clape-dark">
+                <h2 className="font-display pt-4 text-2xl font-semibold text-clape-dark">
                   Produção artesanal
                 </h2>
                 <p>
